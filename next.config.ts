@@ -5,6 +5,7 @@ const basePath = isGitHubPages ? process.env.NEXT_PUBLIC_BASE_PATH || '' : '';
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
+  trailingSlash: true,
   eslint: {
     ignoreDuringBuilds: true,
   },

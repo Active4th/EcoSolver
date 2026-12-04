@@ -212,3 +212,93 @@ export function loadEcoSolverData(): LoadedEcoSolverData {
     heroCopy,
   };
 }
+
+export interface PresentationSlide {
+  number: string;
+  heading: string;
+  bullets: string[];
+  script: string[];
+}
+
+export interface PresentationScriptData {
+  intro?: string;
+  slides: PresentationSlide[];
+}
+
+function parsePresentationScript(raw: string): PresentationScriptData {
+  const cleanRaw = raw.replace(/^\uFEFF/, '');
+  const lines = cleanRaw.split(/\r?\n/);
+
+  let intro: string | undefined;
+  const slides: PresentationSlide[] = [];
+  let current: PresentationSlide | null = null;
+  let section: 'bullets' | 'script' | null = null;
+
+  for (const rawLine of lines) {
+    const line = rawLine.trim();
+    if (!line) continue;
+
+    const slideMatch =
+      line.match(/^(?:Slide|Слайд)\s+(\d+)\s*[:.]\s*(.+)$/i) ||
+      line.match(/^(\d+)\.\s+(.+)$/);
+    if (slideMatch) {
+      if (current) slides.push(current);
+      current = {
+        number: slideMatch[1].padStart(2, '0'),
+        heading: slideMatch[2].trim(),
+        bullets: [],
+        script: [],
+      };
+      section = null;
+      continue;
+    }
+
+    if (!current) {
+      if (!intro) intro = line;
+      continue;
+    }
+
+    const stripped = line.replace(/^\*\s*/, '').trim();
+
+    if (/^(?:Slide Bullet Points|Тези на слайді)\s*:?$/i.test(stripped)) {
+      section = 'bullets';
+      continue;
+    }
+
+    if (/^(?:Speaker Script|Текст доповіді спікера)\s*:?$/i.test(stripped)) {
+      section = 'script';
+      continue;
+    }
+
+    if (section === 'script') {
+      current.script.push(stripped);
+    } else {
+      current.bullets.push(stripped);
+    }
+  }
+
+  if (current) slides.push(current);
+
+  return {intro, slides};
+}
+
+export function loadPresentationScripts(): {
+  en: PresentationScriptData;
+  uk: PresentationScriptData;
+  presentationPdf: {en: string; uk: string};
+} {
+  const enRaw = safeReadFile('public/docs/ecosolver-presentation-text-en.txt') ?? '';
+  const ukRaw = safeReadFile('public/docs/ecosolver-presentation-text-uk.txt') ?? '';
+  const linksRaw = safeReadFile('content/media-links.md');
+  const parsedLinks = linksRaw ? parseMediaLinksMarkdown(linksRaw) : {};
+
+  return {
+    en: parsePresentationScript(enRaw),
+    uk: parsePresentationScript(ukRaw),
+    presentationPdf: {
+      en: parsedLinks.presentation?.en || '/docs/ecosolver-presentation-en.pdf',
+      uk: parsedLinks.presentation?.uk || '/docs/ecosolver-presentation-uk.pdf',
+    },
+  };
+}
+
