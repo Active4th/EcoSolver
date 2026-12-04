@@ -13,7 +13,7 @@ const nextConfig: NextConfig = {
     ignoreBuildErrors: false,
   },
   basePath: basePath || undefined,
-  assetPrefix: basePath ? `${basePath}/` : undefined,
+  assetPrefix: basePath || undefined,
   images: isGitHubPages
     ? {
         unoptimized: true,

@@ -1,13 +1,16 @@
 'use client';
 
+import Link from 'next/link';
 import {useState} from 'react';
 import {
   Check,
   Copy,
+  Download,
   ExternalLink,
   FileText,
   ImageIcon,
   Link2,
+  Mic,
   PlayCircle,
   X,
 } from 'lucide-react';
@@ -18,6 +21,7 @@ import {
   MediaResource,
   resolveResourceUrl,
 } from '@/data/ecosolver';
+import type {PresentationScriptData} from '@/lib/content-loader';
 
 interface ResourceModalProps {
   lang: Lang;
@@ -25,6 +29,10 @@ interface ResourceModalProps {
   resource: MediaResource | null;
   manageMode: boolean;
   customUrls: Record<string, string>;
+  presentationScripts?: {
+    en: PresentationScriptData;
+    uk: PresentationScriptData;
+  };
   onSaveUrl: (id: string, targetLang: Lang, url: string) => void;
   onClose: () => void;
 }
@@ -56,6 +64,7 @@ export default function ResourceModal({
   resource,
   manageMode,
   customUrls,
+  presentationScripts,
   onSaveUrl,
   onClose,
 }: ResourceModalProps) {
@@ -245,7 +254,17 @@ export default function ResourceModal({
   const rawActiveUrl = resolveResourceUrl(resource, lang, customUrls);
   const safeActive = Boolean(rawActiveUrl && isValidResourceUrl(rawActiveUrl));
   const resolvedHref = safeActive ? formatResourceHref(rawActiveUrl) : '';
+  const isPresentationText = resource.id === 'presentation-text';
+  const isInternalPageRoute =
+    safeActive && rawActiveUrl.trim().startsWith('/presentation-text');
   const ytEmbed = safeActive ? getYouTubeEmbedUrl(rawActiveUrl) : null;
+  const activeSlides =
+    isPresentationText && presentationScripts
+      ? presentationScripts[lang].slides
+      : [];
+  const rawTxtHref = formatResourceHref(
+    `/docs/ecosolver-presentation-text-${lang}.txt`,
+  );
 
   const Icon =
     resource.kind === 'video'
@@ -263,7 +282,11 @@ export default function ResourceModal({
       onClick={onClose}
     >
       <div
-        className="w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-lg bg-white border border-[#DCDAD2] p-6 sm:p-8 shadow-xl"
+        className={`w-full ${
+          isPresentationText && activeSlides.length > 0
+            ? 'max-w-4xl'
+            : 'max-w-2xl'
+        } max-h-[90vh] overflow-y-auto rounded-lg bg-white border border-[#DCDAD2] p-6 sm:p-8 shadow-xl`}
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-start justify-between gap-4 pb-5 border-b border-[#E5E3DC]">
@@ -324,22 +347,104 @@ export default function ResourceModal({
           </div>
         </div>
 
+        {/* Inline Formatted Presentation Script Reader */}
+        {isPresentationText && activeSlides.length > 0 && (
+          <div className="mt-6 space-y-4">
+            {activeSlides.map((slide) => (
+              <div
+                key={`${lang}-modal-slide-${slide.number}`}
+                className="rounded-md border border-[#DFDDD6] bg-[#FAF9F6] p-4 sm:p-5 space-y-3"
+              >
+                <div className="flex items-baseline justify-between gap-2 pb-2.5 border-b border-[#E5E3DC]">
+                  <h4 className="font-display text-base sm:text-lg font-semibold text-[#141A1F]">
+                    {slide.heading}
+                  </h4>
+                  <span className="font-mono text-[11px] font-medium text-[#14532D] shrink-0">
+                    {lang === 'uk'
+                      ? `Слайд ${slide.number}`
+                      : `Slide ${slide.number}`}
+                  </span>
+                </div>
+
+                {slide.bullets.length > 0 && (
+                  <ul className="space-y-1.5 text-xs sm:text-sm text-[#363E45]">
+                    {slide.bullets.map((bullet, idx) => (
+                      <li key={idx} className="flex items-start gap-2">
+                        <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-[#14532D] shrink-0" />
+                        <span>{bullet}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+
+                {slide.script.length > 0 && (
+                  <div className="bg-white border border-[#E5E3DC] border-l-4 border-l-[#14532D] rounded-r p-3.5 space-y-2">
+                    <div className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-[#14532D]">
+                      <Mic className="w-3.5 h-3.5" />
+                      <span>
+                        {lang === 'uk'
+                          ? 'Текст доповіді спікера'
+                          : 'Speaker Script'}
+                      </span>
+                    </div>
+                    {slide.script.map((p, idx) => (
+                      <p
+                        key={idx}
+                        className="text-xs sm:text-sm text-[#141A1F] leading-relaxed"
+                      >
+                        {p}
+                      </p>
+                    ))}
+                  </div>
+                )}
+              </div>
+            ))}
+          </div>
+        )}
+
         {safeActive && (
           <div className="mt-6 pt-5 border-t border-[#E5E3DC] flex flex-wrap items-center justify-between gap-3">
             <span className="text-xs text-[#525B63] truncate max-w-sm">
               {rawActiveUrl}
             </span>
-            <a
-              href={resolvedHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-4 py-2.5 min-h-[40px] text-sm font-medium text-white bg-[#14532D] hover:bg-[#0F3F22] rounded-md transition-colors whitespace-nowrap"
-            >
-              <span>
-                {lang === 'uk' ? 'Відкрити ресурс' : 'Open Resource'}
-              </span>
-              <ExternalLink className="w-4 h-4" />
-            </a>
+            <div className="flex flex-wrap items-center gap-2.5">
+              {isPresentationText && (
+                <a
+                  href={rawTxtHref}
+                  download
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2.5 min-h-[40px] text-sm font-medium text-[#141A1F] bg-[#F3F2EE] hover:bg-[#E7E5DD] rounded-md transition-colors whitespace-nowrap"
+                >
+                  <Download className="w-4 h-4 text-[#14532D]" />
+                  <span>{lang === 'uk' ? 'Завантажити .txt' : 'Download .txt'}</span>
+                </a>
+              )}
+              {isInternalPageRoute ? (
+                <Link
+                  href={rawActiveUrl.trim()}
+                  onClick={onClose}
+                  className="inline-flex items-center gap-2 px-4 py-2.5 min-h-[40px] text-sm font-medium text-white bg-[#14532D] hover:bg-[#0F3F22] rounded-md transition-colors whitespace-nowrap"
+                >
+                  <span>
+                    {lang === 'uk'
+                      ? 'Окрема сторінка · Друк / PDF'
+                      : 'Full Page · Print / PDF'}
+                  </span>
+                  <ExternalLink className="w-4 h-4" />
+                </Link>
+              ) : (
+                <a
+                  href={resolvedHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 min-h-[40px] text-sm font-medium text-white bg-[#14532D] hover:bg-[#0F3F22] rounded-md transition-colors whitespace-nowrap"
+                >
+                  <span>
+                    {lang === 'uk' ? 'Відкрити ресурс' : 'Open Resource'}
+                  </span>
+                  <ExternalLink className="w-4 h-4" />
+                </a>
+              )}
+            </div>
           </div>
         )}
 

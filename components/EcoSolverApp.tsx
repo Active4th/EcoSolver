@@ -140,6 +140,7 @@ export default function EcoSolverApp({initialData}: EcoSolverAppProps) {
         resource={selectedResource}
         manageMode={manageMode}
         customUrls={customUrls}
+        presentationScripts={initialData.presentationScripts}
         onSaveUrl={handleSaveUrl}
         onClose={() => {
           setSelectedResource(null);

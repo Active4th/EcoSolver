@@ -17,6 +17,10 @@ export interface LoadedEcoSolverData {
     subheading: {en: string; uk: string};
     lead: {en: string; uk: string};
   };
+  presentationScripts: {
+    en: PresentationScriptData;
+    uk: PresentationScriptData;
+  };
 }
 
 interface ParsedLangMarkdown {
@@ -206,10 +210,17 @@ export function loadEcoSolverData(): LoadedEcoSolverData {
     };
   });
 
+  const scriptEnRaw = safeReadFile('public/docs/ecosolver-presentation-text-en.txt') ?? '';
+  const scriptUkRaw = safeReadFile('public/docs/ecosolver-presentation-text-uk.txt') ?? '';
+
   return {
     mediaResources,
     theses,
     heroCopy,
+    presentationScripts: {
+      en: parsePresentationScript(scriptEnRaw),
+      uk: parsePresentationScript(scriptUkRaw),
+    },
   };
 }
 
