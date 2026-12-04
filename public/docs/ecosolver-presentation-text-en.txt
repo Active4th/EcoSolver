@@ -1,0 +1,56 @@
+﻿Slide 1: Project Title & Baseline Parameters
+* Slide Bullet Points:
+* Project Title: EcoSolver: Interdisciplinary Research-Based Engineering Framework for Sustainable Urban Infrastructure
+* Implementation Formats: Erasmus+ KA220-HED Partnership (60 ECTS Joint Core) & Double Degree Program (120 ECTS)
+* Initiator & Coordinator: Igor Sikorsky Kyiv Polytechnic Institute (Ukraine)
+* Core Pillars: Interdisciplinarity, Digitalization, Sustainable Development
+* Speaker Script:
+* "Dear colleagues, I am pleased to present the EcoSolver project—an interdisciplinary educational initiative aimed at transforming engineering education for sustainable urban infrastructure. Initiated by Igor Sikorsky Kyiv Polytechnic Institute, this framework is designed for an Erasmus+ KA220-HED Cooperation Partnership centered on a joint 60 ECTS core curriculum, as well as a full 2-year 120 ECTS Double Degree Master's program. Our goal is to unite European universities to train a new generation of engineers ready to tackle complex environmental challenges."
+Slide 2: The Education-Industry Gap
+* Slide Bullet Points:
+* Industrial Reality: Modern eco-facilities integrate chemical, biological, and thermal processes into unified complexes.
+* Academic Barrier: Traditional higher education remains fragmented across isolated faculties and departments.
+* The Consequence: A critical skill gap between university graduates and real-world industrial needs.
+* Speaker Script:
+* "Let us look at the core problem. Modern urban infrastructure assets—such as Waste-to-Energy plants and municipal wastewater treatment facilities—are complex, integrated engineering systems where chemical, biological, and thermal processes are deeply intertwined. However, traditional higher education continues to train specialists in departmental silos. As a result, graduates lack cross-disciplinary vision, creating a significant skill and technological gap for industrial enterprises."
+Slide 3: Project Mission & Graduate Profile
+* Slide Bullet Points:
+* EcoSolver Mission: Overcoming disciplinary barriers in higher engineering education.
+* Graduate Profile: Research Engineer and Innovation Manager.
+* Core Competencies: Commissioning, optimization, operation, and R&D for complex environmental infrastructure.
+* Speaker Script:
+* "The EcoSolver project directly bridges this gap by defining a new graduate profile: the Research Engineer and Innovation Manager. Our graduates possess systemic engineering thinking, enabling them not only to manage day-to-day operations and commissioning of complex facilities, but also to lead R&D initiatives and analytical optimization of industrial processes."
+Slide 4: Dual-Core Industrial Platform
+* Slide Bullet Points:
+* Anchor 1 — Waste-to-Energy: Energy generation (Thermal Power) + multi-stage flue gas cleaning and catalytic treatment (Chemical Engineering).
+* Anchor 2 — Municipal WWTP: Aerobic/anaerobic treatment (Biotechnology) + biogas utilization and sludge thermal conversion (Thermal Power) + resource recovery.
+* Speaker Script:
+* "The curriculum is structured around two real-world industrial anchors. The first is Waste-to-Energy plants, where students learn to combine power generation with multi-stage flue gas purification and environmental catalysis. The second anchor is Municipal Wastewater Treatment Plants, combining biotechnology, biogas recovery, sludge combustion, and resource recycling. These two anchors showcase real engineering synergy in action."
+Slide 5: Curriculum Architecture (120 ECTS)
+* Slide Bullet Points:
+* Three Foundational Fields: Chemical Engineering, Biotechnology, Thermal Power Engineering.
+* Year 1 (60 ECTS): Joint Interdisciplinary Core Curriculum for all students.
+* Year 2 (60 ECTS): 30 ECTS Specialization at a partner university + 30 ECTS Joint Master's Thesis on industrial R&D cases.
+* Speaker Script:
+* "The curriculum architecture is transparent and modular. During Year 1, all Master's students complete a joint 60 ECTS interdisciplinary core regardless of their bachelor's background. Year 2 features advanced specialization coursework in Semester 3 at a partner university, followed by a jointly supervised 30 ECTS Master's Thesis in Semester 4 based on active industrial research problems."
+Slide 6: Pedagogical Concept: Total Science & RBE
+* Slide Bullet Points:
+* Research-Based Education (RBE): Synergizing student-driven research (RBL) with teaching grounded in recent papers and patents (RBT).
+* Total Science & Polytechnic Chemistry: Moving away from passive textbook memorization to mastering scientific discovery methodology.
+* Speaker Script:
+* "Our pedagogical foundation relies on Research-Based Education. We align student research activities with teaching that draws directly from peer-reviewed scientific literature and patents. Under the principles of Total Science and Polytechnic Chemistry, we shift the focus from passive textbook learning to cultivating research methodology, critical inquiry, and primary source analysis."
+Slide 7: Digital Ecosystem: Simulators, Data Science & VR
+* Slide Bullet Points:
+* Analytical Simulators: Software analogs of complex laboratory and analytical instruments.
+* Data Science & Machine Learning: Process optimization using visual ML workflows (Orange environment) on real industrial data.
+* VR Modules: Immersive training for industrial safety, occupational risk management, and waste logistics.
+* Speaker Script:
+* "To ensure equal access to practical skills, EcoSolver includes a robust digital ecosystem. We develop virtual computer simulators for analytical equipment, allowing students to master instrumentation remotely. Furthermore, students learn Data Science and Machine Learning to analyze real plant archives and optimize process parameters. Industrial safety and waste management logistics are supported by interactive VR modules."
+Slide 8: Expected Deliverables & Project Impact
+* Slide Bullet Points:
+* Accredited 60 ECTS Joint Core Curriculum for first-year Master's students.
+* Digital Learning Package: Analytical equipment simulators & RBT instructional handbooks.
+* Institutional Double Degree Agreement (120 ECTS) among partner universities.
+* International Student R&D Projects addressing urban sustainability challenges.
+* Speaker Script:
+* "In summary, the EcoSolver deliverables include an accredited 60 ECTS joint core curriculum, a comprehensive package of digital equipment simulators, a signed inter-university Double Degree Agreement, and collaborative student R&D projects. We invite European university partners to join our consortium and co-create this future-proof engineering model."

@@ -1,0 +1,6 @@
+{
+  "name": "EcoSolver — Erasmus+ KA220-HED Partnership",
+  "description": "Interdisciplinary Research-Based Education Framework for Sustainable Urban Infrastructure. International Erasmus+ KA220-HED consortium invitation.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
