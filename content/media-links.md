@@ -31,5 +31,5 @@ Each resource supports separate URLs for **English (`en`)** and **Ukrainian (`uk
 - uk: /docs/ecosolver-presentation-text-uk.txt
 
 ## application-package
-- en: 
-- uk: 
+- en: /docs/ecosolver-erasmus-application-package.zip
+- uk: /docs/ecosolver-erasmus-application-package.zip
